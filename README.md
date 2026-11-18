@@ -63,3 +63,9 @@ The close timing and shared source IP make the sequence suspicious. Together, th
 ## Disclaimer
 
 This project uses simulated security logs in a controlled learning environment. No real system was attacked or accessed. The source IP and event sequence are part of the sample data and should not be treated as evidence of a real incident.
+
+## Continue Learning with Better Hacker
+
+Explore the related free beginner lesson and hands-on practice:
+
+[Active Directory lesson](https://betterhacker.org/#active-directory-lesson) · [Defensive Security practice](https://betterhacker.org/#practice-defensive-security)
