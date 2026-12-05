@@ -4,8 +4,7 @@
 
 Investigate simulated Windows Security Event log records to identify suspicious authentication, privileged activity, account creation, and audit-log changes. Correlate events into a timeline and assess whether the activity may indicate account compromise.
 
-## Environment & Tools
-
+## Environment
 - Controlled cybersecurity learning exercise using a simulated Windows Security log export
 - Linux terminal for reviewing the exported text file
 - Tools: `cat`, `grep`, `sort`, and `uniq`
@@ -13,8 +12,7 @@ Investigate simulated Windows Security Event log records to identify suspicious 
 
 This is a log-analysis exercise; it does not represent access to or investigation of a live Windows host.
 
-## Methodology & Commands
-
+## Commands & Evidence
 1. Review the supplied event records and identify the fields available for correlation: timestamp, Event ID, account, source IP, logon type, and account-creation or audit-log action.
 2. Filter and count Event IDs to understand which event types appear in the sample.
 3. Correlate authentication events by account, source IP, and timestamp.
@@ -33,8 +31,7 @@ grep -o 'EventID=[0-9]*' windows-events.log | sort | uniq -c
 
 This command is a reproducible analysis example; the README does not claim that every listed investigative step was performed with a separate command.
 
-## Key Findings
-
+## Findings
 The simulated log contains the following sequence:
 
 - Four failed administrator logons (Event ID 4625) from `192.168.1.77` between 08:32:10 and 08:32:22 on 2026-10-03.
@@ -46,8 +43,7 @@ The simulated log contains the following sequence:
 
 The close timing and shared source IP make the sequence suspicious. Together, these records are consistent with possible administrator-account compromise, creation of an additional account for continued access, and subsequent removal of audit evidence. The log alone does not establish who controlled the source IP or prove the cause of the events.
 
-## Remediation / Security Takeaway
-
+## Defensive Takeaways
 - Validate the source host and account owner before concluding that the activity was malicious.
 - Contain the suspected endpoint and investigate the administrator account and `backup_admin` account.
 - Reset affected credentials, review privileged-group membership, and disable unauthorized accounts after preserving evidence.
@@ -60,8 +56,7 @@ The close timing and shared source IP make the sequence suspicious. Together, th
 - `windows-events.log` — Simulated Windows Security Event records used as investigation evidence.
 - `findings.md` — Detailed findings, event timeline, and analyst conclusion.
 
-## Disclaimer
-
+## Limitations
 This project uses simulated security logs in a controlled learning environment. No real system was attacked or accessed. The source IP and event sequence are part of the sample data and should not be treated as evidence of a real incident.
 
 ## Continue Learning with Better Hacker
@@ -69,3 +64,7 @@ This project uses simulated security logs in a controlled learning environment. 
 Explore the related free beginner lesson and hands-on practice:
 
 [Active Directory lesson](https://betterhacker.org/#active-directory-lesson) · [Defensive Security practice](https://betterhacker.org/#practice-defensive-security)
+
+## Portfolio Link
+
+[View the Leonard Apacanis Cybersecurity Portfolio](https://leonapacanis725-web.github.io/leonard-portfolio/) for the project overview and related investigation write-ups.
